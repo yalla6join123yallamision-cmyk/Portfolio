@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malek Ahmed — Developer Portfolio</title>
+<meta name="description" content="Malek Ahmed — creative developer learning Python, HTML and CSS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Malek Ahmed — Portfolio
+   Theme: deep midnight blue + electric blue + strawberry glow
+   ========================================================= */
+
+:root{
+  --bg:        #080B24;
+  --bg-2:      #0E1440;
+  --card:      #131A4A;
+  --card-2:    #1A2360;
+  --line:      rgba(120,150,255,.16);
+
+  --blue:      #4F8CFF;
+  --blue-hi:   #7CB0FF;
+  --blue-deep: #2C63E6;
+  --straw:     #FF5A7E;   /* strawberry */
+  --straw-hi:  #FF89A3;
+
+  --text:      #EAEEFF;
+  --muted:     #9AA6D8;
+  --faint:     #6B77AE;
+
+  --radius:    18px;
+  --maxw:      1080px;
+
+  --display:   'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --body:      'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family:var(--body);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- animated aurora background ---------- */
+.aurora{
+  position:fixed; inset:0; z-index:-2; overflow:hidden;
+  background:radial-gradient(circle at 20% 10%, #0E1550 0%, var(--bg) 55%);
+}
+.aurora span{
+  position:absolute; border-radius:50%; filter:blur(90px); opacity:.55;
+  animation:float 18s ease-in-out infinite;
+}
+.aurora span:nth-child(1){ width:520px; height:520px; top:-120px; left:-80px;
+  background:radial-gradient(circle, var(--blue-deep), transparent 70%); }
+.aurora span:nth-child(2){ width:440px; height:440px; top:30%; right:-120px;
+  background:radial-gradient(circle, var(--straw), transparent 70%); opacity:.35; animation-delay:-6s; }
+.aurora span:nth-child(3){ width:600px; height:600px; bottom:-200px; left:30%;
+  background:radial-gradient(circle, var(--blue), transparent 70%); animation-delay:-11s; }
+
+@keyframes float{
+  0%,100%{ transform:translate(0,0) scale(1); }
+  33%{ transform:translate(40px,-30px) scale(1.08); }
+  66%{ transform:translate(-30px,20px) scale(.96); }
+}
+
+.grain{ position:fixed; inset:0; z-index:-1; opacity:.04; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ---------- layout helpers ---------- */
+.wrap{ width:100%; max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+section{ padding:96px 0; position:relative; }
+
+.eyebrow{
+  font-family:var(--display); font-size:.78rem; letter-spacing:.28em;
+  text-transform:uppercase; color:var(--blue-hi); font-weight:600;
+  display:inline-flex; align-items:center; gap:10px; margin-bottom:14px;
+}
+.eyebrow::before{ content:""; width:26px; height:2px; background:var(--straw); border-radius:2px; }
+
+h2.title{ font-family:var(--display); font-size:clamp(1.8rem,4vw,2.7rem);
+  font-weight:700; line-height:1.1; margin-bottom:16px; letter-spacing:-.02em; }
+
+.lead{ color:var(--muted); max-width:560px; }
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px clamp(20px,5vw,56px);
+  backdrop-filter:blur(14px);
+  background:rgba(8,11,36,.55);
+  border-bottom:1px solid transparent; transition:border-color .3s, background .3s;
+}
+nav.scrolled{ border-bottom:1px solid var(--line); background:rgba(8,11,36,.82); }
+.brand{ font-family:var(--display); font-weight:700; font-size:1.05rem; letter-spacing:-.02em;
+  display:flex; align-items:center; gap:9px; }
+.brand .dot{ width:11px; height:11px; border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--straw)); box-shadow:0 0 14px var(--blue); }
+.nav-links{ display:flex; gap:6px; align-items:center; }
+.nav-links a{ color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:500;
+  padding:8px 14px; border-radius:10px; transition:.2s; }
+.nav-links a:hover{ color:var(--text); background:rgba(120,150,255,.08); }
+.nav-links a.cv{ color:var(--text); border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(79,140,255,.14),rgba(255,90,126,.12)); }
+.nav-links a.cv:hover{ border-color:var(--blue); }
+.burger{ display:none; background:none; border:0; color:var(--text); cursor:pointer; }
+
+/* ---------- hero ---------- */
+.hero{ min-height:100vh; display:flex; align-items:center; padding-top:80px; }
+.hero .wrap{ display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; }
+.hi{ color:var(--blue-hi); font-family:var(--display); font-weight:500;
+  letter-spacing:.02em; margin-bottom:10px; }
+.hero h1{ font-family:var(--display); font-weight:700; letter-spacing:-.03em;
+  font-size:clamp(2.6rem,7vw,4.6rem); line-height:1; margin-bottom:8px; }
+.hero h1 .grad{ background:linear-gradient(115deg,var(--blue-hi),var(--blue) 40%,var(--straw));
+  -webkit-background-clip:text; background-clip:text; color:transparent; }
+.typed{ font-family:var(--display); font-size:clamp(1.1rem,2.6vw,1.6rem);
+  color:var(--text); font-weight:500; min-height:1.6em; margin:6px 0 22px; }
+.typed .cursor{ color:var(--straw); font-weight:700; animation:blink 1s step-end infinite; }
+@keyframes blink{ 50%{ opacity:0; } }
+.hero p.lead{ margin-bottom:30px; }
+.cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+.btn{ font-family:var(--display); font-weight:600; font-size:.95rem; text-decoration:none;
+  padding:13px 24px; border-radius:12px; display:inline-flex; align-items:center; gap:9px;
+  cursor:pointer; border:1px solid transparent; transition:transform .18s, box-shadow .18s; }
+.btn:hover{ transform:translateY(-2px); }
+.btn.primary{ color:#071033; background:linear-gradient(135deg,var(--blue-hi),var(--blue));
+  box-shadow:0 10px 30px -8px var(--blue); }
+.btn.primary:hover{ box-shadow:0 16px 40px -8px var(--blue); }
+.btn.ghost{ color:var(--text); border-color:var(--line); background:rgba(120,150,255,.05); }
+.btn.ghost:hover{ border-color:var(--straw); color:var(--straw-hi); }
+
+/* hero card / avatar */
+.orb{ position:relative; display:grid; place-items:center; }
+.orb .ring{ width:min(340px,80vw); aspect-ratio:1; border-radius:50%;
+  background:conic-gradient(from 0deg, var(--blue), var(--straw), var(--blue-hi), var(--blue));
+  padding:4px; animation:spin 14s linear infinite; box-shadow:0 0 60px -10px var(--blue); }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.orb .inner{ width:100%; height:100%; border-radius:50%; background:var(--bg-2);
+  display:grid; place-items:center; overflow:hidden; }
+.orb .initials{ font-family:var(--display); font-weight:700; font-size:clamp(3rem,8vw,5rem);
+  background:linear-gradient(135deg,var(--blue-hi),var(--straw)); -webkit-background-clip:text;
+  background-clip:text; color:transparent; }
+.badge{ position:absolute; background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:10px 14px; font-size:.82rem; font-family:var(--display);
+  font-weight:600; display:flex; align-items:center; gap:8px; box-shadow:0 12px 30px -12px #000;
+  animation:bob 4s ease-in-out infinite; }
+.badge.b1{ top:6%; left:-6%; } .badge.b2{ bottom:10%; right:-8%; animation-delay:-2s; }
+@keyframes bob{ 50%{ transform:translateY(-10px); } }
+
+/* ---------- about ---------- */
+.about-grid{ display:grid; grid-template-columns:1.3fr .7fr; gap:40px; align-items:start; }
+.about-grid p{ color:var(--muted); margin-bottom:16px; }
+.about-grid p strong{ color:var(--text); font-weight:600; }
+.facts{ display:grid; gap:12px; }
+.fact{ display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line); }
+.fact .ic{ width:38px; height:38px; border-radius:10px; display:grid; place-items:center;
+  background:linear-gradient(135deg,rgba(79,140,255,.2),rgba(255,90,126,.16)); flex:none; }
+.fact .k{ font-size:.72rem; color:var(--faint); text-transform:uppercase; letter-spacing:.14em; }
+.fact .v{ font-family:var(--display); font-weight:600; font-size:.95rem; }
+
+/* ---------- likes strip ---------- */
+.likes{ display:flex; gap:12px; flex-wrap:wrap; margin-top:6px; }
+.like{ padding:9px 16px; border-radius:999px; font-family:var(--display); font-weight:600;
+  font-size:.88rem; border:1px solid var(--line); background:var(--card);
+  display:inline-flex; align-items:center; gap:8px; transition:.2s; }
+.like:hover{ transform:translateY(-2px); border-color:var(--straw); }
+
+/* ---------- skills ---------- */
+.skill{ margin-bottom:22px; }
+.skill .row{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+.skill .name{ font-family:var(--display); font-weight:600; }
+.skill .pct{ color:var(--faint); font-size:.85rem; font-family:var(--display); }
+.bar{ height:9px; border-radius:999px; background:rgba(120,150,255,.12); overflow:hidden; }
+.bar > i{ display:block; height:100%; width:0; border-radius:999px;
+  background:linear-gradient(90deg,var(--blue),var(--straw)); transition:width 1.3s cubic-bezier(.2,.8,.2,1); }
+.chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+.chip{ padding:8px 14px; border-radius:10px; font-size:.85rem; font-family:var(--display);
+  font-weight:500; background:var(--card); border:1px solid var(--line); color:var(--muted); }
+
+/* ---------- projects ---------- */
+.cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.pcard{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:26px 24px; position:relative; overflow:hidden; transition:transform .22s, border-color .22s; }
+.pcard::after{ content:""; position:absolute; inset:0; opacity:0; transition:.3s;
+  background:radial-gradient(320px 200px at var(--mx,50%) var(--my,0%), rgba(79,140,255,.14), transparent 60%); }
+.pcard:hover{ transform:translateY(-6px); border-color:var(--blue); }
+.pcard:hover::after{ opacity:1; }
+.pcard .num{ font-family:var(--display); font-weight:700; color:var(--faint); font-size:.85rem; }
+.pcard h3{ font-family:var(--display); font-size:1.2rem; margin:10px 0 8px; }
+.pcard p{ color:var(--muted); font-size:.92rem; margin-bottom:16px; }
+.tags{ display:flex; gap:8px; flex-wrap:wrap; }
+.tag{ font-size:.74rem; padding:5px 11px; border-radius:999px; font-family:var(--display);
+  font-weight:600; letter-spacing:.02em; color:var(--blue-hi); background:rgba(79,140,255,.12);
+  border:1px solid rgba(79,140,255,.22); }
+.tag.s{ color:var(--straw-hi); background:rgba(255,90,126,.1); border-color:rgba(255,90,126,.22); }
+
+/* ---------- contact ---------- */
+.contact-card{ background:linear-gradient(135deg,var(--card),var(--card-2));
+  border:1px solid var(--line); border-radius:24px; padding:clamp(30px,5vw,56px);
+  text-align:center; position:relative; overflow:hidden; }
+.contact-card::before{ content:""; position:absolute; width:300px; height:300px; border-radius:50%;
+  top:-140px; right:-80px; background:radial-gradient(circle,var(--straw),transparent 70%); opacity:.25; }
+.contact-card h2{ font-family:var(--display); font-size:clamp(1.6rem,4vw,2.4rem); margin-bottom:12px; }
+.contact-card p{ color:var(--muted); max-width:460px; margin:0 auto 26px; }
+.contact-methods{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+
+/* ---------- footer ---------- */
+footer{ padding:36px 0; border-top:1px solid var(--line); text-align:center; color:var(--faint);
+  font-size:.85rem; }
+footer .heart{ color:var(--straw); }
+
+/* ---------- scroll top ---------- */
+.top{ position:fixed; right:22px; bottom:22px; width:46px; height:46px; border-radius:50%;
+  display:grid; place-items:center; background:var(--blue); color:#071033; border:0; cursor:pointer;
+  opacity:0; pointer-events:none; transform:translateY(14px); transition:.3s;
+  box-shadow:0 10px 26px -8px var(--blue); z-index:40; }
+.top.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
+
+/* ---------- reveal ---------- */
+.reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in{ opacity:1; transform:none; }
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .hero .wrap{ grid-template-columns:1fr; text-align:center; gap:36px; }
+  .hero .orb{ order:-1; }
+  .cta-row{ justify-content:center; }
+  .about-grid{ grid-template-columns:1fr; }
+  .cards{ grid-template-columns:1fr; }
+  .badge.b1{ left:2%; } .badge.b2{ right:2%; }
+  .nav-links{ display:none; position:absolute; top:100%; right:0; left:0; flex-direction:column;
+    background:rgba(8,11,36,.97); padding:12px; border-bottom:1px solid var(--line); }
+  .nav-links.open{ display:flex; }
+  .nav-links a{ width:100%; }
+  .burger{ display:block; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition:none !important; scroll-behavior:auto; }
+  .reveal{ opacity:1; transform:none; }
+}
+
+
+  .cv-page{ max-width:860px; margin:0 auto; padding:20px 0 0; }
+  .cv-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
+    flex-wrap:wrap; padding-bottom:22px; border-bottom:1px solid var(--line); }
+  .cv-head h1{ font-family:var(--display); font-size:clamp(2rem,5vw,3rem); font-weight:700;
+    letter-spacing:-.02em; line-height:1; }
+  .cv-head h1 .grad{ background:linear-gradient(115deg,var(--blue-hi),var(--straw));
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .cv-head .role{ color:var(--blue-hi); font-family:var(--display); font-weight:500; margin-top:6px; }
+  .cv-contact{ text-align:right; font-size:.88rem; color:var(--muted); line-height:1.9; }
+  .cv-contact a{ color:var(--muted); text-decoration:none; }
+  .cv-contact a:hover{ color:var(--blue-hi); }
+  .cv-body{ display:grid; grid-template-columns:1fr 1.6fr; gap:40px; margin-top:36px; }
+  .cv-block{ margin-bottom:30px; }
+  .cv-block h3{ font-family:var(--display); font-size:.82rem; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--straw-hi); margin-bottom:14px;
+    display:flex; align-items:center; gap:10px; }
+  .cv-block h3::after{ content:""; flex:1; height:1px; background:var(--line); }
+  .item{ margin-bottom:16px; }
+  .item .t{ font-family:var(--display); font-weight:600; }
+  .item .s{ color:var(--blue-hi); font-size:.86rem; margin:2px 0 6px; }
+  .item .d{ color:var(--muted); font-size:.9rem; }
+  .item ul{ list-style:none; margin-top:6px; }
+  .item ul li{ color:var(--muted); font-size:.9rem; padding-left:18px; position:relative; margin-bottom:4px; }
+  .item ul li::before{ content:""; position:absolute; left:0; top:.6em; width:6px; height:6px;
+    border-radius:50%; background:linear-gradient(135deg,var(--blue),var(--straw)); }
+  
+  @media (max-width:720px){ .cv-body{ grid-template-columns:1fr; } .cv-contact{ text-align:left; } }
+  @media print{
+    .aurora,.grain,.cv-back,.top{ display:none !important; }
+    body{ background:#fff; color:#111; }
+    .cv-block h3{ color:#c0304f; } .cv-head h1 .grad{ color:#1a4bd6; -webkit-text-fill-color:#1a4bd6; }
+    .item .s{ color:#1a4bd6; } .cv-contact,.item .d,.item ul li{ color:#333; }
+  }
+
+.cv-card{ background:var(--card); border:1px solid var(--line); border-radius:24px; padding:clamp(24px,4vw,40px); }
+</style>
+</head>
+<body>
+
+<!-- background -->
+<div class="aurora"><span></span><span></span><span></span></div>
+<div class="grain"></div>
+
+<!-- nav -->
+<nav id="nav">
+  <div class="brand"><span class="dot"></span> Malek Ahmed</div>
+  <button class="burger" id="burger" aria-label="Menu">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <a href="#cv" class="cv">My CV</a>
+  </div>
+</nav>
+
+<!-- hero -->
+<header class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <p class="hi">👋 Hi, my name is</p>
+      <h1><span class="grad">Malek Ahmed</span></h1>
+      <div class="typed"><span id="typed"></span><span class="cursor">|</span></div>
+      <p class="lead">A 26-year-old creative developer from Egypt who loves building things for the web. I turn ideas into clean, colorful websites using Python, HTML and CSS — and I'm always learning something new.</p>
+      <div class="cta-row">
+        <a href="#projects" class="btn primary">See my work
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#cv" class="btn ghost">View my CV</a>
+      </div>
+    </div>
+    <div class="orb">
+      <div class="ring"><div class="inner"><span class="initials">MA</span></div></div>
+      <div class="badge b1">🍓 Strawberry fan</div>
+      <div class="badge b2">💙 Team Blue</div>
+    </div>
+  </div>
+</header>
+
+<!-- about -->
+<section id="about">
+  <div class="wrap">
+    <span class="eyebrow reveal">About me</span>
+    <h2 class="title reveal">A creative mind who codes.</h2>
+    <div class="about-grid" style="margin-top:26px">
+      <div class="reveal">
+        <p>I'm <strong>Malek</strong>, a developer who genuinely enjoys the whole journey of making a website — from a blank page to something that looks alive. I got into coding because it lets me mix <strong>logic and creativity</strong> in the same place, and that's exactly where I like to be.</p>
+        <p>Right now I work mostly with <strong>Python, HTML and CSS</strong>. I like writing tidy code, trying out bold color ideas, and figuring out how to make pages feel smooth and fun to use. Every project teaches me something, and that's the part I love most.</p>
+        <p>A few things that describe me:</p>
+        <div class="likes">
+          <span class="like">🍓 Strawberry</span>
+          <span class="like">💙 Blue everything</span>
+          <span class="like">🎨 Creative</span>
+          <span class="like">💻 Always coding</span>
+        </div>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><span class="ic">🎂</span><div><div class="k">Age</div><div class="v">26 years old</div></div></div>
+        <div class="fact"><span class="ic">🌍</span><div><div class="k">Based in</div><div class="v">Egypt</div></div></div>
+        <div class="fact"><span class="ic">⚡</span><div><div class="k">Focus</div><div class="v">Web Development</div></div></div>
+        <div class="fact"><span class="ic">🗣️</span><div><div class="k">Languages</div><div class="v">Arabic · English</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- skills -->
+<section id="skills">
+  <div class="wrap">
+    <span class="eyebrow reveal">Skills</span>
+    <h2 class="title reveal">What I'm building with.</h2>
+    <div class="about-grid" style="margin-top:26px">
+      <div class="reveal">
+        <div class="skill"><div class="row"><span class="name">Python</span><span class="pct">80%</span></div><div class="bar"><i data-w="80%"></i></div></div>
+        <div class="skill"><div class="row"><span class="name">HTML5</span><span class="pct">90%</span></div><div class="bar"><i data-w="90%"></i></div></div>
+        <div class="skill"><div class="row"><span class="name">CSS3</span><span class="pct">85%</span></div><div class="bar"><i data-w="85%"></i></div></div>
+        <div class="skill"><div class="row"><span class="name">Problem Solving</span><span class="pct">88%</span></div><div class="bar"><i data-w="88%"></i></div></div>
+      </div>
+      <div class="reveal">
+        <p class="lead" style="margin-bottom:14px">Things I use and keep getting better at:</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">HTML5</span><span class="chip">CSS3</span>
+          <span class="chip">Responsive Design</span><span class="chip">Flexbox</span><span class="chip">CSS Grid</span>
+          <span class="chip">Git &amp; GitHub</span><span class="chip">VS Code</span><span class="chip">Clean Code</span>
+          <span class="chip">Teamwork</span><span class="chip">Fast Learner</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- projects -->
+<section id="projects">
+  <div class="wrap">
+    <span class="eyebrow reveal">Projects</span>
+    <h2 class="title reveal">Things I've made.</h2>
+    <p class="lead reveal" style="margin-bottom:34px">A few projects I built while learning. Swap these out with your real repos anytime.</p>
+    <div class="cards">
+      <article class="pcard reveal">
+        <div class="num">01</div>
+        <h3>Personal Portfolio</h3>
+        <p>A responsive personal website (this one!) with a blue theme, animations and a clean layout that works on phone and desktop.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag s">Design</span></div>
+      </article>
+      <article class="pcard reveal">
+        <div class="num">02</div>
+        <h3>Python Mini Apps</h3>
+        <p>Small Python programs to practice the basics — variables, loops, functions and file handling — each solving a little real problem.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag s">Logic</span></div>
+      </article>
+      <article class="pcard reveal">
+        <div class="num">03</div>
+        <h3>Landing Page</h3>
+        <p>A modern one-page site built with HTML and CSS, focused on layout, spacing and making everything look neat and readable.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag s">UI</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- contact -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <span class="eyebrow" style="justify-content:center">Contact</span>
+      <h2>Let's build something.</h2>
+      <p>Got an idea, a question, or just want to say hi? My inbox is always open.</p>
+      <div class="contact-methods">
+        <a href="mailto:malek.a.loka007@gmail.com" class="btn primary">✉️ Email me</a>
+        <a href="tel:+201010593337" class="btn ghost">📞 01010593337</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="cv">
+  <div class="wrap">
+    <span class="eyebrow reveal">Curriculum Vitae</span>
+    <h2 class="title reveal">My CV.</h2>
+    <p class="lead reveal" style="margin-bottom:30px">Everything in one place. Want a PDF? Press Ctrl / Cmd + P and choose "Save as PDF".</p>
+    <div class="cv-card reveal">
+      <div class="cv-head">
+        <div>
+          <h1 style="font-size:clamp(1.6rem,4vw,2.4rem)"><span class="grad">Malek Ahmed</span></h1>
+          <div class="role">Creative Web Developer · Python · HTML · CSS</div>
+        </div>
+        <div class="cv-contact">
+          <div>📧 <a href="mailto:malek.a.loka007@gmail.com">malek.a.loka007@gmail.com</a></div>
+          <div>📞 <a href="tel:+201010593337">01010593337</a></div>
+          <div>🌍 Egypt · 🎂 26</div>
+        </div>
+      </div>
+      <div class="cv-body">
+        <div>
+          <div class="cv-block"><h3>Skills</h3><div class="chips">
+            <span class="chip">Python</span><span class="chip">HTML5</span><span class="chip">CSS3</span>
+            <span class="chip">Responsive</span><span class="chip">Flexbox</span><span class="chip">CSS Grid</span>
+            <span class="chip">Git</span><span class="chip">VS Code</span></div></div>
+          <div class="cv-block"><h3>Soft Skills</h3><div class="chips">
+            <span class="chip">Problem Solving</span><span class="chip">Creativity</span>
+            <span class="chip">Teamwork</span><span class="chip">Fast Learner</span></div></div>
+          <div class="cv-block"><h3>Languages</h3>
+            <div class="item"><div class="t">Arabic</div><div class="d">Native</div></div>
+            <div class="item"><div class="t">English</div><div class="d">Intermediate</div></div></div>
+          <div class="cv-block"><h3>Interests</h3>
+            <ul><li>Web development &amp; design</li><li>Learning new tech</li>
+            <li>Creative projects</li><li>Football ⚽ &amp; strawberries 🍓</li></ul></div>
+        </div>
+        <div>
+          <div class="cv-block"><h3>Profile</h3>
+            <p class="item d">Creative and motivated web developer from Egypt, into building clean, colorful, responsive websites with Python, HTML and CSS. Always eager to learn something new.</p></div>
+          <div class="cv-block"><h3>Education</h3>
+            <div class="item"><div class="t">Your School / University</div>
+            <div class="s">Field of study · Graduation year</div>
+            <div class="d">Add your real education details here.</div></div></div>
+          <div class="cv-block"><h3>Projects</h3>
+            <div class="item"><div class="t">Personal Portfolio Website</div><div class="s">HTML · CSS · JavaScript</div>
+              <ul><li>Responsive portfolio with a blue theme and animations.</li><li>Works on phone and desktop.</li></ul></div>
+            <div class="item"><div class="t">Python Mini Apps</div><div class="s">Python</div>
+              <ul><li>Practiced variables, loops, functions and file handling.</li></ul></div>
+            <div class="item"><div class="t">Landing Page</div><div class="s">HTML · CSS</div>
+              <ul><li>Modern one-page site focused on clean layout.</li></ul></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Designed &amp; built by Malek Ahmed · Made with <span class="heart">♥</span> and a bit of 🍓</div>
+</footer>
+
+<button class="top" id="top" aria-label="Back to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+/* ---------- typing effect ---------- */
+(function(){
+  const el = document.getElementById('typed');
+  if(!el) return;
+  const words = ['I build websites.', 'I love clean code.', 'I turn ideas into pages.', 'Creative developer 🍓'];
+  let w = 0, c = 0, deleting = false;
+  function tick(){
+    const word = words[w];
+    el.textContent = word.slice(0, c);
+    if(!deleting && c < word.length){ c++; setTimeout(tick, 70); }
+    else if(!deleting && c === word.length){ deleting = true; setTimeout(tick, 1400); }
+    else if(deleting && c > 0){ c--; setTimeout(tick, 35); }
+    else { deleting = false; w = (w+1) % words.length; setTimeout(tick, 300); }
+  }
+  tick();
+})();
+
+/* ---------- nav scroll state + mobile menu ---------- */
+const nav = document.getElementById('nav');
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+  document.getElementById('top').classList.toggle('show', window.scrollY > 500);
+});
+if(burger){ burger.addEventListener('click', () => navLinks.classList.toggle('open')); }
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+/* ---------- back to top ---------- */
+document.getElementById('top').addEventListener('click', () =>
+  window.scrollTo({ top:0, behavior:'smooth' }));
+
+/* ---------- smooth in-page scrolling (no URL change, no popup) ---------- */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const id = link.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+    if(target){ e.preventDefault(); target.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  });
+});
+
+/* ---------- scroll reveal + skill bars ---------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll?.('.bar > i').forEach(i => i.style.width = i.dataset.w);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold:.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- project card glow follows cursor ---------- */
+document.querySelectorAll('.pcard').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+});
+
+</script>
+</body>
+</html>
